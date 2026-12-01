@@ -7,7 +7,7 @@ End-to-end viral and plasmid analysis: detect viral/plasmid contigs from a metag
 1. **Assembly** — MEGAHIT, same as in [genes](genes.md). Skippable with `--contigs_dir`.
 2. **Two-pass viral detection.** geNomad and CheckV run in two passes:
    - **Pass 1** — `GENOMAD_PASS1` (`--cleanup --conservative --enable-score-calibration`) classifies viral and plasmid contigs; `CHECKV_PASS1` (`--remove_tmp`) trims host flanks and reports completeness.
-   - **Pass 2** — runs again on the trimmed proviruses to recover viral signal that was masked by host sequence. Outputs are merged and filtered through ICTV taxonomy.
+   - **Pass 2** — runs again on the trimmed proviruses to recover viral signal that was masked by host sequence. The outputs of both passes are merged, and each call takes the genome type and host type of its lineage from the ICTV Virus Metadata Resource.
 3. **Viral and plasmid clustering** — MMseqs2 clusters viral contigs (`--min-seq-id 0.95 -c 0.85`, easy-linclust) and plasmid contigs (`--min-seq-id 0.95 -c 0.90`) into non-redundant catalogs.
 4. **Gene calling and clustering** — Prodigal calls genes on all contigs; MMseqs2 clusters them; representative genes are translated to proteins, which are themselves clustered (`--min-seq-id 0.90 -c 0.80`).
 5. **Protein annotation** — AMRFinderPlus (`--plus`) on the representative proteins.
@@ -16,7 +16,7 @@ End-to-end viral and plasmid analysis: detect viral/plasmid contigs from a metag
 8. **Viral annotation** — Pharokka (`--mmseqs2_only`) annotates phage proteins; VirSorter2 (`--prep-for-dramv`, dsDNAphage/ssDNA/NCLDV/lavidaviridae, length ≥ 1500) preprocesses for DRAM-v; DRAM-v (`--skip_trnascan --min_contig_size 1500`) identifies AMGs; iPHoP predicts bacterial hosts at genus and genome level.
 9. **AMG post-processing** — AMGs are joined with the abundance tables to produce AMG-specific count/RPKM/TPM matrices.
 
-The two-pass geNomad + CheckV is the central novelty: it recovers viral sequences embedded in host genomes (proviruses) that a single pass would miss.
+The two-pass geNomad and CheckV procedure follows MVP (Coclet et al. 2024). It recovers viral sequences embedded in host genomes (proviruses) that a single pass would miss.
 
 ## Inputs
 

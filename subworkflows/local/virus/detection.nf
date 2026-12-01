@@ -7,7 +7,7 @@ include { GENOMAD_ENDTOEND as GENOMAD_PASS1; GENOMAD_ENDTOEND as GENOMAD_PASS2 }
 include { CHECKV_ENDTOEND as CHECKV_PASS1; CHECKV_ENDTOEND as CHECKV_PASS2 } from "$projectDir/modules/local/checkv/endtoend"
 
 include { CHECKV_ADAPT_OUTPUT } from "$projectDir/modules/local/checkv/adapt"
-include { MERGE_TABLES } from "$projectDir/modules/local/mvip/create_tables"
+include { MERGE_TABLES } from "$projectDir/modules/local/metagear/mge/merge_viral_calls"
 
 include { SEQTK_SUBSEQ as EXTRACT_SEQUENCES } from "$projectDir/modules/local/seqtk/subseq/main"
 include { GENOMAD_EXTRACT_CHROMOSOME } from "$projectDir/modules/local/genomad/extract_chromosome/main"
@@ -49,10 +49,10 @@ workflow VIRAL_DETECTION {
                             .groupTuple( by: 0, size: 4, remainder: true )
                             .join( GENOMAD_PASS1.out.plasmid_summary )
 
-        def ictv_taxonomy = Channel.fromPath("$projectDir/assets/metagear/ICTV_Taxonomy_List.tsv", checkIfExists: true).first()
+        def taxon_types = Channel.fromPath("$projectDir/assets/metagear/ictv_taxon_types.tsv", checkIfExists: true).first()
 
-        // Merge summary tables from geNomad and CheckV, apply taxonomy. Filter plasmids using FDR
-        MERGE_TABLES ( ch_all_summaries, ictv_taxonomy )
+        // Merge summary tables from geNomad and CheckV, add genome and host type. Filter plasmids using FDR
+        MERGE_TABLES ( ch_all_summaries, taxon_types )
 
         virus_to_keep = GENOMAD_PASS1.out.virus_fasta
                         .mix ( GENOMAD_PASS2.out.virus_fasta )
