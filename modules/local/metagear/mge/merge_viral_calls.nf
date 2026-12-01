@@ -9,7 +9,7 @@ process MERGE_TABLES {
 
     input:
     tuple val(meta), val(files_with_meta), path(plasmid_summary)
-    path ictv_taxonomy
+    path taxon_types
 
     output:
     tuple val(meta), path("*_Merged_Genomad_CheckV_Summary.tsv"), emit: merged_tables, optional: true
@@ -47,12 +47,12 @@ process MERGE_TABLES {
         exit 0
     fi
 
-    merge_tables.py --sample-name ${prefix} \\
+    merge_viral_calls.py --sample-name ${prefix} \\
         --viral-checkv virus.quality_summary.tsv \\
         --provirus-checkv provirus.quality_summary.tsv \\
         --viral-genomad \$VIRUS_VIRUS_SUMMARY \\
         --provirus-genomad provirus.proviruses_virus_summary.tsv \\
-        --ictv-taxonomy ${ictv_taxonomy} \\
+        --taxon-types ${taxon_types} \\
         --output-file ./${prefix}_Merged_Genomad_CheckV_Summary.tsv
 
     # Create list of id to keep (grep -v returns 1 when no lines remain; || true prevents pipefail exit)
