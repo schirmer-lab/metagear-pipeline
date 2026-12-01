@@ -4,6 +4,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versions are date-based (`YY.MM`, or `YY.MM.N` for a fix within the same month)
 and are released in lockstep with [metagear-tools](https://github.com/schirmer-lab/metagear-tools).
 
+## v26.12 - [2026-12-01]
+
+### `Changed`
+
+- `virus`, `classification`: the script that merges the geNomad and CheckV summaries was
+  rewritten (`bin/merge_viral_calls.py` replaces `bin/merge_tables.py`), and the lineage
+  table it read was replaced by `assets/metagear/ictv_taxon_types.tsv`, built from the ICTV
+  Virus Metadata Resource MSL40.v2 by `assets/metagear/build_ictv_taxon_types.py`. The
+  earlier script and table were adapted from MVP, which is distributed under the GPL v3.
+  The calls and every other column are unchanged. `Genome type` and `Host type` now come
+  from the lowest rank of the geNomad lineage that the ICTV table holds, so some values
+  differ from earlier releases.
+- The two-pass geNomad and CheckV procedure and its gene filters follow MVP (Coclet et al.
+  2024), which `CITATIONS.md` and `docs/workflows/virus.md` now state.
+
 ## v26.11.1 - [2026-11-22]
 
 ### `Fixed`

@@ -112,6 +112,14 @@ Tools are grouped by the entry-point workflow that runs them. A single run execu
 
 > Nayfach S, Camargo AP, Schulz F, Eloe-Fadrosh E, Roux S, Kyrpides NC. CheckV assesses the quality and completeness of metagenome-assembled viral genomes. Nat Biotechnol. 2021;39:578-585. doi: 10.1038/s41587-020-00774-7.
 
+- [MVP](https://doi.org/10.1128/msystems.00888-24), whose two-pass geNomad and CheckV procedure and gene filters the viral detection follows
+
+> Coclet C, Camargo AP, Roux S. MVP: a modular viromics pipeline to identify, filter, cluster, annotate, and bin viruses from metagenomes. mSystems. 2024;9(10):e00888-24. doi: 10.1128/msystems.00888-24.
+
+- [ICTV Virus Metadata Resource](https://doi.org/10.5281/zenodo.17489005), source of `assets/metagear/ictv_taxon_types.tsv` (CC BY 4.0)
+
+> International Committee on Taxonomy of Viruses. ICTV 2024 Virus Metadata Resource (VMR), MSL40.v2. Zenodo. 2025. doi: 10.5281/zenodo.17489005.
+
 - [VirSorter2](https://pubmed.ncbi.nlm.nih.gov/33522966/)
 
 > Guo J, Bolduc B, Zayed AA, Varsani A, Dominguez-Huerta G, Delmont TO, et al. VirSorter2: a multi-classifier, expert-guided approach to detect diverse DNA and RNA viruses. Microbiome. 2021;9:37. doi: 10.1186/s40168-020-00990-y.
