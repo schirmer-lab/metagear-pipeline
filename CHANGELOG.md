@@ -4,6 +4,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versions are date-based (`YY.MM`, or `YY.MM.N` for a fix within the same month)
 and are released in lockstep with [metagear-tools](https://github.com/schirmer-lab/metagear-tools).
 
+## v27.01dev - [unreleased]
+
 ## v26.12 - [2026-12-01]
 
 ### `Changed`
